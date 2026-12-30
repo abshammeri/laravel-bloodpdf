@@ -85,6 +85,97 @@ sudo systemctl restart bloodpdf    # after each deploy
 
 The service has no authentication: keep it on 127.0.0.1. The systemd file has not been tested.
 
+## Migrate from Browsershot
+
+This assumes your app already uses `spatie/laravel-pdf` with the `browsershot` driver.
+
+### 1. Check for silent differences first
+
+bloodpdf is not a browser and has no network access. None of these raise an error; the content is just missing or different.
+
+| Your template or code uses | With bloodpdf | Change to |
+| --- | --- | --- |
+| Remote images (`<img src="https://…">`) | Not shown | `@inlinedImage($url)` or a `data:` URI |
+| `<link rel="stylesheet">`, including `@vite` and CDN links | Not loaded | Put the CSS in a `<style>` block |
+| JavaScript (charts, Tailwind CDN) | Does not run | Render on the server, or use inline SVG |
+| System fonts, Google Fonts | Replaced by a registered font | Register the TTF ([Add fonts](#6-add-fonts)) |
+| `->withBrowsershot(...)` | The closure is ignored | Replace with the options below |
+
+To find candidates:
+
+```sh
+grep -rnE '<script|<link|@vite|src="https?:|withBrowsershot|Browsershot::|waitForReady|pageRanges' app resources/views
+```
+
+### 2. Copy the driver into your app
+
+From this repository:
+
+- `app/Pdf/BloodPdfDriver.php`
+- `app/Services/BloodPdf.php`
+- `config/bloodpdf.php`
+- `resources/pdf/` (engine, service, fonts)
+- `deploy/bloodpdf.service` (optional)
+
+Add this to the `register()` method of your `AppServiceProvider`, keeping what is already there:
+
+```php
+$this->app->singleton('laravel-pdf.driver.bloodpdf', \App\Pdf\BloodPdfDriver::class);
+
+if (config('laravel-pdf.driver') === 'bloodpdf') {
+    $this->app->singleton(\Spatie\LaravelPdf\Drivers\PdfDriver::class, fn ($app) => $app->make('laravel-pdf.driver.bloodpdf'));
+}
+```
+
+```sh
+bun add bloodpdf
+bun resources/pdf/server.mjs
+```
+
+### 3. Move one document at a time
+
+Leave the default on Browsershot and switch a single PDF:
+
+```php
+return Pdf::view('pdf.invoice', $data)
+    ->driver('bloodpdf')          // the only change
+    ->format('a4')
+    ->name('invoice.pdf');
+```
+
+Compare it with the Browsershot version page by page: fonts, images, page breaks, header and footer.
+
+### 4. Replace Browsershot calls
+
+| Browsershot | bloodpdf driver |
+| --- | --- |
+| `Browsershot::html($html)->pdf()` | `base64_decode(Pdf::html($html)->base64())` |
+| `->format('A4')`, `->landscape()`, `->scale(0.9)` | Same methods on `Pdf` |
+| `->margins(15, 15, 20, 15)` | Same, on `Pdf` |
+| `->showBrowserHeaderAndFooter()->footerHtml($html)` | `->footerHtml($html)` |
+| `->showBackground()` | Remove it, then check backgrounds in your output |
+| `->waitForReady()` | Not available: throws |
+| `->pageRanges('1-2')` | Not available: throws |
+| `->noSandbox()`, `->setChromePath()`, `->timeout()` | Remove; set `BLOODPDF_TIMEOUT` if needed |
+
+### 5. Switch the default
+
+```sh
+LARAVEL_PDF_DRIVER=bloodpdf
+BLOODPDF_URL=http://127.0.0.1:3900
+```
+
+Run `php artisan config:clear` (or `config:cache`), and run the service under systemd (see [Production](#7-production-linux)). To roll back, set `LARAVEL_PDF_DRIVER=browsershot`.
+
+### 6. Clean up
+
+Once nothing uses Browsershot:
+
+```sh
+composer remove spatie/browsershot
+npm uninstall puppeteer
+```
+
 ## Settings
 
 | `.env` key | Meaning |
