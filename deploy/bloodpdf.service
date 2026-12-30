@@ -1,0 +1,14 @@
+# /etc/systemd/system/bloodpdf.service  (adjust the paths and user)
+[Unit]
+Description=bloodpdf PDF service
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/var/www/app
+ExecStart=/usr/local/bin/bun resources/pdf/cluster.mjs
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

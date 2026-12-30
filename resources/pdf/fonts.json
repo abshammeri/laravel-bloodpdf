@@ -1,0 +1,13 @@
+[
+    {"family": "IBM Plex Sans", "weight": 400, "file": "IBMPlexSans-Regular.ttf"},
+    {"family": "IBM Plex Sans", "weight": 700, "file": "IBMPlexSans-Bold.ttf"},
+    {"family": "Noto Sans Arabic", "weight": 400, "file": "NotoSansArabic-Regular.ttf"},
+    {"family": "Noto Sans Arabic", "weight": 700, "file": "NotoSansArabic-Bold.ttf"},
+    {"family": "IBM Plex Sans", "weight": 400, "file": "IBMPlexSans-Italic.ttf", "style": "italic"},
+    {"family": "IBM Plex Mono", "weight": 400, "file": "IBMPlexMono-Regular.ttf"},
+    {"family": "IBM Plex Mono", "weight": 700, "file": "IBMPlexMono-Bold.ttf"},
+    {"family": "Amiri", "weight": 400, "file": "Amiri-Regular.ttf"},
+    {"family": "Amiri", "weight": 700, "file": "Amiri-Bold.ttf"},
+    {"family": "Tajawal", "weight": 400, "file": "Tajawal-Regular.ttf"},
+    {"family": "Tajawal", "weight": 700, "file": "Tajawal-Bold.ttf"}
+]
