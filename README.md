@@ -15,7 +15,7 @@ The package is not on Packagist, so add the repository first:
 
 ```sh
 composer config repositories.laravel-bloodpdf vcs https://github.com/abshammeri/laravel-bloodpdf
-composer require abshammeri/laravel-bloodpdf:dev-claude/relaxed-fermi-cu4pvo
+composer require abshammeri/laravel-bloodpdf:^1.0
 php artisan bloodpdf:install     # publishes config/bloodpdf.php and runs `bun add bloodpdf`
 ```
 
