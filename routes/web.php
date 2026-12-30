@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\InvoiceController;
+use App\Services\InvoicePdf;
 use Illuminate\Support\Facades\Route;
 use Spatie\LaravelPdf\Facades\Pdf;
 
@@ -17,4 +18,13 @@ if (app()->isLocal()) {
         ->margins(15, 15, 20, 15)
         ->footerHtml('<div style="font-family: \'IBM Plex Sans\'; font-size: 9px; width: 100%; text-align: center"><span class="pageNumber"></span></div>')
         ->name('test.pdf'));
+}
+
+// Load-test target: /bench/bloodpdf or /bench/browsershot
+if (app()->isLocal()) {
+    Route::get('/bench/{driver}', fn (InvoicePdf $invoice, string $driver) => Pdf::html($invoice->html('INV-0001'))
+        ->driver($driver)
+        ->format('a4')
+        ->margins(15, 15, 20, 15))
+        ->whereIn('driver', ['bloodpdf', 'browsershot']);
 }

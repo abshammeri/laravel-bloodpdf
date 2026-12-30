@@ -6,7 +6,7 @@ class InvoicePdf
 {
     public function __construct(private BloodPdf $pdf) {}
 
-    public function render(string $number): string
+    public function html(string $number): string
     {
         // Sample data; load your own model here.
         $items = [
@@ -15,14 +15,17 @@ class InvoicePdf
             ['name' => 'Support (monthly)', 'name_ar' => 'الدعم الشهري', 'qty' => 3, 'price' => 100.00],
         ];
 
-        $html = view('pdf.invoice', [
+        return view('pdf.invoice', [
             'number' => $number,
             'date' => now(),
             'items' => $items,
             'total' => collect($items)->sum(fn (array $item) => $item['qty'] * $item['price']),
         ])->render();
+    }
 
-        return $this->pdf->render($html, [
+    public function render(string $number): string
+    {
+        return $this->pdf->render($this->html($number), [
             'pageSize' => 'A4',
             'margin' => ['top' => '15mm', 'right' => '15mm', 'bottom' => '20mm', 'left' => '15mm'],
             'creationDate' => now()->utc()->format('Y-m-d\TH:i:s\Z'),
