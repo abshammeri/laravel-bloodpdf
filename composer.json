@@ -2,6 +2,7 @@
     "name": "abshammeri/laravel-bloodpdf",
     "description": "bloodpdf driver for spatie/laravel-pdf: HTML to PDF without a browser",
     "type": "library",
+    "license": "MIT",
     "keywords": ["laravel", "pdf", "bloodpdf", "laravel-pdf", "arabic", "rtl"],
     "require": {
         "php": "^8.2",

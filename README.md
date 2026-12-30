@@ -212,3 +212,7 @@ composer install
 bun install
 composer test
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE). The bundled fonts are under the SIL OFL 1.1 (see `resources/fonts/`).
