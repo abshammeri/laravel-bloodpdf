@@ -7,6 +7,7 @@ This is a community package, not made by the bloodpdf or Spatie authors.
 ## Requirements
 
 - PHP 8.2+, Laravel 11, 12 or 13
+- bloodpdf 1.8.1 or newer (earlier versions lack security fixes). Upgrading an existing install: `bun update bloodpdf`, then restart the service.
 - [Bun](https://bun.sh) (Node 20+ works for process-per-PDF mode only)
 
 ## Install
@@ -16,7 +17,7 @@ The package is not on Packagist, so add the repository first:
 ```sh
 composer config repositories.laravel-bloodpdf vcs https://github.com/abshammeri/laravel-bloodpdf
 composer require abshammeri/laravel-bloodpdf:^1.0
-php artisan bloodpdf:install     # publishes config/bloodpdf.php and runs `bun add bloodpdf`
+php artisan bloodpdf:install     # publishes config/bloodpdf.php and runs `bun add bloodpdf@^1.8.1`
 ```
 
 ```sh

@@ -1,5 +1,5 @@
 {
     "private": true,
     "type": "module",
-    "devDependencies": { "bloodpdf": "^1.7.0" }
+    "devDependencies": { "bloodpdf": "^1.8.1" }
 }

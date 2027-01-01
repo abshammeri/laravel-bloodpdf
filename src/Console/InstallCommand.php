@@ -17,7 +17,7 @@ class InstallCommand extends Command
 
         $command = $this->option('npm') ? ['npm', 'install'] : ['bun', 'add'];
 
-        $result = Process::path(base_path())->timeout(300)->run([...$command, 'bloodpdf@^1.7']);
+        $result = Process::path(base_path())->timeout(300)->run([...$command, 'bloodpdf@^1.8.1']);
 
         if ($result->failed()) {
             $this->error(trim($result->errorOutput()) ?: "Could not run {$command[0]}.");
