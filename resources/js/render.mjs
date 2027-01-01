@@ -7,7 +7,7 @@ try {
     const { pdf, warnings } = (await loadEngine(fonts)).renderDetailed(html, options);
 
     for (const warning of warnings) {
-        process.stderr.write(`${warning}\n`);
+        process.stderr.write(`bloodpdf-warning: ${warning}\n`);
     }
 
     process.stdout.write(pdf);

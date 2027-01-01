@@ -6,6 +6,7 @@ use Abshammeri\LaravelBloodPdf\BloodPdfDriver;
 use Abshammeri\LaravelBloodPdf\BloodPdfServiceProvider;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 use InvalidArgumentException;
 use Orchestra\Testbench\TestCase;
 use Spatie\LaravelPdf\Drivers\PdfDriver;
@@ -63,5 +64,25 @@ class DriverTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
 
         Pdf::html('<p>Hi</p>')->pageRanges('1')->base64();
+    }
+
+    public function test_warnings_from_a_process_render_are_logged(): void
+    {
+        Log::spy();
+
+        Pdf::html('<img src="https://example.com/a.png">')->base64();
+
+        Log::shouldHaveReceived('warning')->withArgs(fn (string $message) => str_contains($message, 'img source unresolved'));
+    }
+
+    public function test_warnings_from_the_service_are_logged(): void
+    {
+        Log::spy();
+        config(['bloodpdf.url' => 'http://127.0.0.1:3900']);
+        Http::fake(['*' => Http::response('%PDF-fake', 200, ['X-BloodPdf-Warnings' => rawurlencode(json_encode(['صورة missing']))])]);
+
+        Pdf::html('<p>Hi</p>')->base64();
+
+        Log::shouldHaveReceived('warning')->with('bloodpdf: صورة missing');
     }
 }

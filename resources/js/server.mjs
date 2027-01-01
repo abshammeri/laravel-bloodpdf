@@ -23,7 +23,13 @@ const server = Bun.serve({
                         console.warn(warning);
                     }
 
-                    return new Response(pdf, { headers: { 'Content-Type': 'application/pdf' } });
+                    return new Response(pdf, {
+                        headers: {
+                            'Content-Type': 'application/pdf',
+                            // Encoded because headers are ASCII; capped to stay within header limits.
+                            'X-BloodPdf-Warnings': encodeURIComponent(JSON.stringify(warnings.slice(0, 20))),
+                        },
+                    });
                 } catch (error) {
                     console.error(error);
 

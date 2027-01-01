@@ -41,6 +41,7 @@ For one PDF without changing the default, add `->driver('bloodpdf')`.
 - `pageRanges` and `documentOutline` throw an exception.
 - Not tested: password protection, metadata, queued PDFs.
 - A CSS `@page { size }` rule overrides `format`.
+- Warnings from bloodpdf, such as an image it could not load, go to your Laravel log. Not everything it drops produces one.
 - No JavaScript and no network: see [the differences](#1-check-for-silent-differences-first).
 
 ## Faster: the long-running service
